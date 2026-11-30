@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Новогодняя сказка — Оживи рисунок! · klassigra.kz</title><link rel="stylesheet" href="style.css"><script defer src="characters.js"></script><script defer src="scan.js"></script><script defer src="app.js"></script><script defer src="qr-room.js"></script></head>
+<body>
+<header><a class="brand" href="./"><span>❄</span> klassigra.kz</a><button id="room" class="quiet">Подключить телефон</button></header>
+<main>
+<section class="intro"><div class="eyebrow">ОЖИВИ РИСУНОК!</div><h1>Новогодняя сказка</h1><p>Раскрась героя, сфотографируй лист и посмотри, как рисунок оживёт.</p></section>
+<div class="layout">
+<section class="world" aria-labelledby="world-title">
+<div class="worldbar"><h2 id="world-title">Сказочная сцена</h2><button id="fullscreen" class="quiet">На весь экран</button></div>
+<div id="scene"><button id="exit-stage" class="quiet" type="button" hidden>Выйти из полноэкранного режима</button><canvas id="stage" width="960" height="540" aria-label="Анимированная зимняя сцена"></canvas><p id="empty">Здесь появятся ваши герои</p></div>
+<div class="toolbar"><div class="backgrounds"><label for="background">Фон</label><select id="background"><option value="village">Зимний городок</option><option value="forest">Снежный лес</option><option value="tree">У новогодней ёлки</option></select><label class="upload-link" for="custom">Свой фон</label><input id="custom" type="file" accept="image/*" class="sr"></div><button id="clear" class="quiet" disabled>Убрать героев</button></div>
+</section>
+<section class="studio" aria-labelledby="studio-title"><h2 id="studio-title">Мастерская</h2>
+<div class="step"><b>1</b><div><label for="character">Выбери раскраску</label><select id="character"></select><button id="print" class="quiet">Распечатать лист A4</button></div></div>
+<div class="step"><b>2</b><div><strong>Сфотографируй рисунок</strong><p class="hint">Распечатай шаблон из этой версии игры. Все четыре чёрные метки должны быть видны.</p><div class="actions"><button class="primary" id="take-photo" type="button">Сделать фото рисунка</button><label class="quiet" for="photo">Выбрать фото</label></div><input class="sr" id="camera" type="file" accept="image/*" capture="environment"><input class="sr" id="photo" type="file" accept="image/*"><button id="demo" class="text-button">Попробовать на примере</button></div></div>
+<p id="room-note" class="hint" role="status" hidden></p>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="step" id="result" hidden><b>3</b><div><strong>Посмотри, как герой оживает</strong><canvas id="preview" width="300" height="250" aria-label="Предпросмотр героя"></canvas><div class="actions"><button id="add" class="primary">Запустить героя</button><button id="save" class="quiet">Скачать PNG</button></div><p id="unique-note" class="hint" role="status" hidden>Этот герой уже на сцене. Можно сохранить рисунок в PNG.</p></div></div>
+</section></div><footer>Живые миры · klassigra.kz</footer>
+</main>
+<dialog id="room-dialog"><form method="dialog"><button class="quiet close" aria-label="Закрыть">✕</button></form>
+<h2>Подключить телефон</h2><p id="room-info" role="status"></p>
+<div id="room-code" hidden><canvas id="pair-qr" aria-label="QR-код мастерской"></canvas><a id="pair-url"></a><p id="qr-help" class="hint" role="status"></p><button id="stop-room" class="quiet">Завершить подключение</button></div></dialog>
+<dialog id="clear-dialog"><form method="dialog"><h2>Убрать всех героев со сцены?</h2><div class="actions"><button class="quiet" value="cancel">Отмена</button><button class="primary" value="clear">Убрать</button></div></form></dialog>
+<section id="print-sheet" aria-hidden="true"><h1>Новогодняя сказка</h1><p id="print-title"></p><canvas id="paper" width="840" height="1000"></canvas><p>Раскрась героя. Оставь чёрные метки открытыми.</p><strong>klassigra.kz</strong></section>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
