@@ -160,6 +160,46 @@ function sceneTexture(image) {
   return texture;
 }
 
+const phoneDrawingLimit = 340000;
+const phoneDrawingScales = [.75, .55, .38, .25];
+
+function scaledDrawingSize(width, height, scale) {
+  return [Math.round(width * scale), Math.round(height * scale)];
+}
+
+function resizeDrawing(image, width, height) {
+  const canvas = makeCanvas(width, height);
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, 0, 0, width, height);
+  return canvas;
+}
+
+function encodePhoneDrawing(image) {
+  const original = sceneTexture(image);
+  if (original.length <= phoneDrawingLimit) return original;
+
+  // Browsers without WebP encoding return PNG. Reduce the cutout dimensions until it fits.
+  for (const scale of phoneDrawingScales) {
+    const [width, height] = scaledDrawingSize(image.width, image.height, scale);
+    const texture = sceneTexture(resizeDrawing(image, width, height));
+    if (texture.length <= phoneDrawingLimit) return texture;
+  }
+  return null;
+}
+
+function restoreCutout(image, character) {
+  const { width, height } = character.bounds;
+  if (image.width === width && image.height === height) return maskDrawing(image, character, true);
+
+  const matchesScale = phoneDrawingScales.some(scale => {
+    const [scaledWidth, scaledHeight] = scaledDrawingSize(width, height, scale);
+    return image.width === scaledWidth && image.height === scaledHeight;
+  });
+  if (!matchesScale) return null;
+  return maskDrawing(resizeDrawing(image, width, height), character, true);
+}
+
 function persistScene() {
   return roomTransport.publish(heroes.map(hero=>hero.record));
 }
@@ -184,9 +224,8 @@ async function restoreScene(records) {
       if(characters[record.character].template && record.template!==characters[record.character].template) return null;
       const image=await loadImage(record.texture);
       if(record.cutout){
-        const bounds=characters[record.character].bounds;
-        if(image.width!==bounds.width || image.height!==bounds.height) return null;
-        return {record,image:maskDrawing(image,characters[record.character],true),danceUntil:0};
+        const cutout=restoreCutout(image,characters[record.character]);
+        return cutout ? {record,image:cutout,danceUntil:0} : null;
       }
       if(image.width!==sheet.width || image.height!==sheet.height) return null;
       return {record,image:maskDrawing(image,characters[record.character]),danceUntil:0};

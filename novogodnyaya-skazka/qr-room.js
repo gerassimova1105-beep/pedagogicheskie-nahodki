@@ -105,14 +105,15 @@
       const character = characters[item.character];
       const image = await loadImage(item.image);
       if (activeRoom !== session) return "error";
-      if (image.width !== character.bounds.width || image.height !== character.bounds.height) return "error";
       if (heroes.length >= limit) return "full";
+      const cutout = restoreCutout(image, character);
+      if (!cutout) return "error";
       heroes.push({
         record: {
           character: item.character, template: character.template, texture: item.image,
           cutout: true, submissionId: id
         },
-        image: maskDrawing(image, character, true),
+        image: cutout,
         danceUntil: 0
       });
       refreshScene();
@@ -286,9 +287,9 @@
       }
       const entry = sdk.child(room, "queue/" + id);
       if (!(await withTimeout(sdk.get(entry))).exists()) {
-        const image = sceneTexture(draft.image);
-        if (image.length > 350000) {
-          status.textContent = "Рисунок слишком большой. Сфотографируйте лист ещё раз.";
+        const image = encodePhoneDrawing(draft.image);
+        if (!image) {
+          if (scan === draft) status.textContent = "Не удалось подготовить рисунок. Попробуйте отправить ещё раз.";
           return;
         }
         await withTimeout(sdk.set(entry, { sender: uid, character, image, result: "pending" }));
